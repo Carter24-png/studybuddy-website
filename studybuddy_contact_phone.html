@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy Tutoring | Friendly K–8 Homework Help</title>
+  <meta name="description" content="Friendly, patient tutoring support for K–8 students in math, reading, writing, science, and study skills. Parent or guardian inquiries welcome." />
+  <meta name="theme-color" content="#0F4C5C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StudyBuddy Tutoring | Friendly K–8 Homework Help" />
+  <meta property="og:description" content="Patient, encouraging homework help and study support for K–8 students." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp, warm typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealDeep: '#0F4C5C',
+            tealMid: '#186A7F',
+            tealSoft: '#E6F2F4',
+            cream: '#FAF6F0',
+            creamDark: '#F2EAE0',
+            coral: '#E3644B',
+            coralHover: '#CC533B',
+            amberWarm: '#F4A261',
+            amberSoft: '#FEF3E7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle card elevation and smooth transitions */
+    .subject-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -10px rgba(15, 76, 92, 0.14);
+    }
+    .subject-card.active {
+      border-color: #E3644B;
+      background-color: #FFFFFF;
+      box-shadow: 0 12px 24px -8px rgba(227, 100, 75, 0.2);
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .subject-card.active .accordion-content {
+      max-height: 220px;
+      opacity: 1;
+    }
+    /* Visible keyboard focus and motion preferences */
+    :focus-visible {
+      outline: 3px solid #E3644B;
+      outline-offset: 3px;
+    }
+    html { scroll-padding-top: 6rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .skip-link {
+      position: absolute; left: 1rem; top: -5rem; z-index: 100;
+      padding: .75rem 1rem; background: #fff; color: #0F4C5C;
+      border: 2px solid #0F4C5C; border-radius: .75rem;
+    }
+    .skip-link:focus { top: 1rem; }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-amberWarm/30 selection:text-tealDeep">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-tealDeep/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-tealDeep text-cream flex items-center justify-center shadow-sm group-hover:bg-tealMid transition-colors">
+          <!-- Open Book SVG Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg sm:text-xl text-tealDeep tracking-tight">
+          StudyBuddy <span class="text-coral">Tutoring</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-tealDeep/90">
+        <a href="#subjects" class="hover:text-coral transition-colors py-2">Subjects</a>
+        <a href="#how-it-works" class="hover:text-coral transition-colors py-2">How It Works</a>
+        <a href="#about" class="hover:text-coral transition-colors py-2">About</a>
+        <a href="#academic" class="hover:text-coral transition-colors py-2">Academic Snapshot</a>
+        <a href="#rates" class="hover:text-coral transition-colors py-2">Sessions & Availability</a>
+        <a href="#faq" class="hover:text-coral transition-colors py-2">FAQ</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-full bg-coral text-white font-semibold hover:bg-coralHover transition-colors shadow-sm">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-controls="mobile-menu" aria-expanded="false"
+        class="md:hidden p-2.5 rounded-xl text-tealDeep hover:bg-tealSoft transition-colors">
+        <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-tealDeep/10 px-4 pt-2 pb-5 space-y-1 shadow-md">
+      <a href="#subjects" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tealDeep hover:bg-tealSoft transition-colors">Subjects</a>
+      <a href="#how-it-works" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tealDeep hover:bg-tealSoft transition-colors">How It Works</a>
+      <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tealDeep hover:bg-tealSoft transition-colors">About</a>
+      <a href="#academic" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tealDeep hover:bg-tealSoft transition-colors">Academic Snapshot</a>
+      <a href="#rates" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tealDeep hover:bg-tealSoft transition-colors">Sessions & Availability</a>
+      <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tealDeep hover:bg-tealSoft transition-colors">FAQ</a>
+      <a href="#contact" class="mobile-link block mt-2 px-4 py-3 rounded-xl text-center text-base font-semibold bg-coral text-white hover:bg-coralHover transition-colors shadow-sm">
+        Book a Session
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. HERO SECTION -->
+    <section id="top" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+      <!-- Decorative background blobs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-amberWarm/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-tealDeep/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberSoft border border-amberWarm/40 text-tealDeep text-xs sm:text-sm font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-coral"></span>
+            Patient, Friendly Help for Grades K–8
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-tealDeep leading-[1.15] tracking-tight mb-5">
+            Making homework feel <span class="text-coral">lighter</span> and learning feel fun.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Hi! I’m a high school student who loves helping elementary and middle schoolers build confidence in math, reading, science, and study habits—one relaxed, encouraging session at a time.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-coral text-white font-semibold text-base hover:bg-coralHover transition-all shadow-md hover:shadow-lg text-center">
+              Book a Session
+            </a>
+            <a href="#subjects" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-tealDeep font-semibold text-base border border-tealDeep/20 hover:border-tealDeep/50 hover:bg-tealSoft/50 transition-all text-center">
+              Explore Subjects
+            </a>
+          </div>
+
+          <!-- Quick trust highlights -->
+          <div class="mt-8 pt-6 border-t border-tealDeep/10 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-slate-600">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-tealDeep" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Public library or online
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-tealDeep" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Parent/guardian approved
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-tealDeep" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              After-school · select nights
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Illustration Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-tealDeep/10 border border-tealDeep/10 relative">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-tealSoft text-tealDeep flex items-center justify-center font-bold text-lg">
+                  📚
+                </div>
+                <div>
+                  <p class="font-display font-bold text-tealDeep text-sm">Example Session Flow</p>
+                  <p class="text-xs text-slate-500">Calm, judgment-free practice</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-tealSoft text-tealDeep text-xs font-semibold">1-on-1</span>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream border border-creamDark">
+                <span class="w-9 h-9 rounded-xl bg-amberWarm/25 text-tealDeep flex items-center justify-center font-bold text-sm">1</span>
+                <div>
+                  <p class="text-sm font-semibold text-tealDeep">Homework Check-In</p>
+                  <p class="text-xs text-slate-500">Review tricky questions together</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream border border-creamDark">
+                <span class="w-9 h-9 rounded-xl bg-coral/20 text-coral flex items-center justify-center font-bold text-sm">2</span>
+                <div>
+                  <p class="text-sm font-semibold text-tealDeep">Step-by-Step Practice</p>
+                  <p class="text-xs text-slate-500">Examples that actually make sense</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream border border-creamDark">
+                <span class="w-9 h-9 rounded-xl bg-tealDeep/15 text-tealDeep flex items-center justify-center font-bold text-sm">3</span>
+                <div>
+                  <p class="text-sm font-semibold text-tealDeep">Parent Summary Note</p>
+                  <p class="text-xs text-slate-500">Quick recap of wins & next goals</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SUBJECTS OFFERED SECTION (Interactive Cards) -->
+    <section id="subjects" class="py-16 sm:py-20 bg-white border-y border-tealDeep/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">Subjects Offered</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-3">
+            Support tailored to every learner
+          </h2>
+          <p class="text-slate-600 text-base">
+            Tap any card below to see sample topics we can cover together.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Math Card -->
+          <div class="subject-card active cursor-pointer rounded-2xl border-2 border-tealDeep/15 bg-cream/60 p-6 flex flex-col justify-between"
+               role="button" tabindex="0" aria-expanded="true" data-subject="math">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-tealDeep text-cream flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-tealDeep bg-tealSoft px-2.5 py-1 rounded-full mb-2">
+                Grades K–8
+              </span>
+              <h3 class="font-display font-bold text-xl text-tealDeep mb-2">Math</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Building strong number sense without the frustration.
+              </p>
+
+              <!-- Interactive expandable sample topics -->
+              <div class="accordion-content mt-4 pt-4 border-t border-tealDeep/10">
+                <p class="text-xs font-bold uppercase tracking-wide text-coral mb-2">Sample Topics</p>
+                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                  <li>Addition, subtraction & times tables</li>
+                  <li>Fractions, decimals & percentages</li>
+                  <li>Word problem strategies</li>
+                  <li>Pre-algebra & basic geometry</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-tealDeep/80 flex items-center justify-between toggle-hint">
+              <span>Click to toggle topics</span>
+              <span class="text-coral text-base leading-none">−</span>
+            </div>
+          </div>
+
+          <!-- Reading & Writing Card -->
+          <div class="subject-card cursor-pointer rounded-2xl border-2 border-tealDeep/15 bg-cream/60 p-6 flex flex-col justify-between"
+               role="button" tabindex="0" aria-expanded="false" data-subject="reading">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-coral text-white flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-tealDeep bg-tealSoft px-2.5 py-1 rounded-full mb-2">
+                Grades K–8
+              </span>
+              <h3 class="font-display font-bold text-xl text-tealDeep mb-2">Reading & Writing</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Helping stories click and ideas flow clearly onto paper.
+              </p>
+
+              <div class="accordion-content mt-4 pt-4 border-t border-tealDeep/10">
+                <p class="text-xs font-bold uppercase tracking-wide text-coral mb-2">Sample Topics</p>
+                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                  <li>Phonics & reading fluency</li>
+                  <li>Reading comprehension questions</li>
+                  <li>Grammar, spelling & vocabulary</li>
+                  <li>Paragraphs, book reports & essays</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-tealDeep/80 flex items-center justify-between toggle-hint">
+              <span>Click to toggle topics</span>
+              <span class="text-coral text-base leading-none">+</span>
+            </div>
+          </div>
+
+          <!-- Science Card -->
+          <div class="subject-card cursor-pointer rounded-2xl border-2 border-tealDeep/15 bg-cream/60 p-6 flex flex-col justify-between"
+               role="button" tabindex="0" aria-expanded="false" data-subject="science">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amberWarm text-tealDeep flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-tealDeep bg-tealSoft px-2.5 py-1 rounded-full mb-2">
+                Grades 3–8
+              </span>
+              <h3 class="font-display font-bold text-xl text-tealDeep mb-2">Science</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Breaking down big science terms into easy everyday ideas.
+              </p>
+
+              <div class="accordion-content mt-4 pt-4 border-t border-tealDeep/10">
+                <p class="text-xs font-bold uppercase tracking-wide text-coral mb-2">Sample Topics</p>
+                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                  <li>Life cycles, ecosystems & cells</li>
+                  <li>Earth science, weather & space</li>
+                  <li>Matter, energy & simple machines</li>
+                  <li>Lab reports & science fair planning</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-tealDeep/80 flex items-center justify-between toggle-hint">
+              <span>Click to toggle topics</span>
+              <span class="text-coral text-base leading-none">+</span>
+            </div>
+          </div>
+
+          <!-- Study Skills & Test Prep Card -->
+          <div class="subject-card cursor-pointer rounded-2xl border-2 border-tealDeep/15 bg-cream/60 p-6 flex flex-col justify-between"
+               role="button" tabindex="0" aria-expanded="false" data-subject="study">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-tealMid text-white flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold text-tealDeep bg-tealSoft px-2.5 py-1 rounded-full mb-2">
+                Grades 4–8
+              </span>
+              <h3 class="font-display font-bold text-xl text-tealDeep mb-2">Study Skills & Test Prep</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Simple habits that reduce test stress and boost focus.
+              </p>
+
+              <div class="accordion-content mt-4 pt-4 border-t border-tealDeep/10">
+                <p class="text-xs font-bold uppercase tracking-wide text-coral mb-2">Sample Topics</p>
+                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                  <li>Binder & planner organization</li>
+                  <li>Flashcards & memory tricks</li>
+                  <li>Note-taking for middle school</li>
+                  <li>Quiz & state test review games</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-tealDeep/80 flex items-center justify-between toggle-hint">
+              <span>Click to toggle topics</span>
+              <span class="text-coral text-base leading-none">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="py-16 sm:py-20 bg-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">How It Works</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-3">
+            Three simple steps to get started
+          </h2>
+          <p class="text-slate-600 text-base">
+            No long-term contracts—just flexible, parent-approved support whenever your student needs a hand.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-3xl p-7 border border-tealDeep/10 shadow-sm relative">
+            <div class="w-12 h-12 rounded-2xl bg-coral text-white font-display font-extrabold text-xl flex items-center justify-center mb-5 shadow-sm">
+              1
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealDeep mb-2.5">
+              Parent / Guardian Reaches Out
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Fill out the short inquiry form below with your student’s grade level, subject, and any upcoming assignments or goals.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-3xl p-7 border border-tealDeep/10 shadow-sm relative">
+            <div class="w-12 h-12 rounded-2xl bg-tealDeep text-cream font-display font-extrabold text-xl flex items-center justify-center mb-5 shadow-sm">
+              2
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealDeep mb-2.5">
+              Pick a Time & Format
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Choose a 30- or 60-minute slot after school or on the weekend. Meet <strong>in-person at a local public library</strong> or <strong>online via video call</strong>.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-3xl p-7 border border-tealDeep/10 shadow-sm relative">
+            <div class="w-12 h-12 rounded-2xl bg-amberWarm text-tealDeep font-display font-extrabold text-xl flex items-center justify-center mb-5 shadow-sm">
+              3
+            </div>
+            <h3 class="font-display font-bold text-xl text-tealDeep mb-2.5">
+              Learn & Build Confidence
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              We work through homework and practice problems at a comfortable pace, wrapping up with a quick summary note for parents.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT THE TUTOR SECTION -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-y border-tealDeep/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Professional brand background (no portrait) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm min-h-[420px] rounded-3xl overflow-hidden shadow-xl border border-tealDeep/10 flex items-center justify-center p-8 text-center" style="background: linear-gradient(145deg, #123b46 0%, #176b70 52%, #e7a18c 100%);">
+            <div class="absolute -top-16 -right-12 w-64 h-64 rounded-full border border-white/20"></div>
+            <div class="absolute -bottom-20 -left-16 w-72 h-72 rounded-full border border-white/20"></div>
+            <div class="absolute top-10 left-8 w-3 h-3 rounded-full bg-white/50"></div>
+            <div class="absolute bottom-16 right-10 w-2 h-2 rounded-full bg-white/60"></div>
+            <div class="relative z-10">
+              <div class="mx-auto mb-6 w-20 h-1 rounded-full bg-white/80"></div>
+              <p class="text-white/80 text-xs font-bold uppercase tracking-[0.3em] mb-4">StudyBuddy Tutoring</p>
+              <h3 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">Learn with<br>confidence.</h3>
+              <p class="mt-5 text-white/85 text-sm leading-relaxed">Patient guidance. Clear explanations. Stronger skills.</p>
+              <div class="mx-auto mt-8 w-20 h-1 rounded-full bg-white/50"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Copy & Safety Note -->
+        <div class="lg:col-span-7">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">About the Tutor</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-5">
+            A friendly peer who remembers what it’s like to learn this stuff
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed mb-4">
+            Hi! I’m a high school student who enjoys helping younger students feel more confident with schoolwork. I know that a topic can feel frustrating when it is moving too quickly, so I focus on patient explanations, clear examples, and practice at a comfortable pace.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed mb-6">
+            <strong>My approach:</strong> Step-by-step explanations, visual examples, and encouragement to ask questions. I want students to understand the material—not just finish the assignment.
+          </p>
+
+          <div class="mt-6 rounded-2xl bg-white border border-tealDeep/15 p-5">
+            <h3 class="font-display font-bold text-tealDeep text-base mb-2">What to expect</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">StudyBuddy offers informal, one-on-one homework and study support from a high school student—not certified teaching, special-education, or professional academic services. Before booking, a parent or guardian can discuss the student’s needs and decide whether the support is a good fit.</p>
+          </div>
+
+          <!-- Highlighted Safety Box -->
+          <div class="rounded-2xl bg-tealSoft/80 border border-tealDeep/20 p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-tealDeep text-cream flex items-center justify-center shrink-0 mt-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-tealDeep text-base mb-1">Safety First for Everyone</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                All scheduling, communication, and payments are handled directly with a parent or guardian. In-person sessions take place in quiet, public spaces such as our local public library (or online via a parent-approved video link).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC SNAPSHOT: separate from the tutor portrait -->
+    <section id="academic" class="py-16 sm:py-20 bg-cream border-b border-tealDeep/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">Academic Snapshot</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-3">A commitment to learning</h2>
+          <p class="text-slate-600">A snapshot of my current school performance.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 items-start">
+          <div class="md:col-span-1 bg-tealDeep text-white rounded-3xl p-7 shadow-lg text-center">
+            <p class="text-sm uppercase tracking-wider text-cream/80 mb-2">Overall Average</p>
+            <p class="font-display font-extrabold text-5xl">86.75%</p>
+            <div class="h-1 w-16 bg-amberWarm rounded-full mx-auto my-5"></div>
+            <p class="text-sm text-cream/85">Estimated GPA</p>
+            <p class="font-display font-bold text-3xl mt-1">3.2 / 4.0</p>
+            <p class="text-xs text-cream/70 mt-4 leading-relaxed">GPA is an estimate using a typical 4.0 conversion, not an official school-calculated GPA. Grades are a self-reported snapshot and may change.</p>
+          </div>
+          <div class="md:col-span-2 bg-white rounded-3xl p-6 sm:p-7 border border-tealDeep/10 shadow-sm">
+            <h3 class="font-display font-bold text-xl text-tealDeep mb-4">Current Class Grades</h3>
+            <div class="space-y-0 divide-y divide-tealDeep/10 text-sm">
+              <div class="flex justify-between gap-4 py-3"><span class="text-slate-700">Algebra II</span><strong class="text-tealDeep">85.00%</strong></div>
+              <div class="flex justify-between gap-4 py-3"><span class="text-slate-700">Biology I</span><strong class="text-tealDeep">86.79%</strong></div>
+              <div class="flex justify-between gap-4 py-3"><span class="text-slate-700">Spanish II</span><strong class="text-tealDeep">89.77%</strong></div>
+              <div class="flex justify-between gap-4 py-3"><span class="text-slate-700">World Cultures I: History</span><strong class="text-tealDeep">82.07%</strong></div>
+              <div class="flex justify-between gap-4 py-3"><span class="text-slate-700">World Cultures I: Literature</span><strong class="text-tealDeep">90.13%</strong></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">The overall average is calculated from the five class percentages shown above.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SIMPLE RATES & SCHEDULE SECTION -->
+    <section id="rates" class="py-16 sm:py-20 bg-cream">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">Rates & Schedule</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-3">
+            Flexible tutoring sessions
+          </h2>
+          <p class="text-slate-600 text-base">
+            Session length and pricing can be discussed with a parent or guardian when you reach out.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <!-- 30-Minute Option -->
+          <div class="bg-white rounded-3xl p-7 border border-tealDeep/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-tealSoft text-tealDeep text-xs font-bold uppercase">Quick Check-In</span>
+                <span class="font-display font-bold text-lg text-tealDeep">Ask for rates</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-tealDeep mb-2">30-Minute Session</h3>
+              <p class="text-sm text-slate-600 mb-5">
+                Great for elementary students, daily homework help, spelling review, or quick math practice.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-coral font-bold">✓</span> Focused 1-on-1 attention</li>
+                <li class="flex items-center gap-2"><span class="text-coral font-bold">✓</span> Online or public library</li>
+                <li class="flex items-center gap-2"><span class="text-coral font-bold">✓</span> Brief wrap-up note for parents</li>
+              </ul>
+            </div>
+            <a href="#contact" class="mt-7 block w-full py-3 rounded-xl text-center font-semibold text-tealDeep bg-tealSoft hover:bg-tealDeep hover:text-white transition-colors">
+              Ask About a 30-Min Session
+            </a>
+          </div>
+
+          <!-- 60-Minute Option -->
+          <div class="bg-tealDeep text-cream rounded-3xl p-7 shadow-lg flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-amberWarm text-tealDeep text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
+              Extended Session
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-4 pt-2">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-cream text-xs font-bold uppercase">Deep Dive</span>
+                <span class="font-display font-bold text-lg text-white">Ask for rates</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white mb-2">60-Minute Session</h3>
+              <p class="text-sm text-cream/85 mb-5">
+                Ideal for middle schoolers, multi-subject homework, essay drafting, or upcoming test preparation.
+              </p>
+              <ul class="space-y-2.5 text-sm text-cream/90">
+                <li class="flex items-center gap-2"><span class="text-amberWarm font-bold">✓</span> Homework help + extra practice</li>
+                <li class="flex items-center gap-2"><span class="text-amberWarm font-bold">✓</span> Study skills & organization tips</li>
+                <li class="flex items-center gap-2"><span class="text-amberWarm font-bold">✓</span> Detailed parent summary note</li>
+              </ul>
+            </div>
+            <a href="#contact" class="mt-7 block w-full py-3 rounded-xl text-center font-semibold text-white bg-coral hover:bg-coralHover transition-colors shadow-sm">
+              Ask About a 60-Min Session
+            </a>
+          </div>
+        </div>
+
+        <!-- Typical Availability Banner -->
+        <div class="bg-amberSoft rounded-2xl border border-amberWarm/40 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-display font-bold text-tealDeep text-base mb-1">After-School Availability</h4>
+            <p class="text-sm text-slate-700">
+              <strong>Select nights:</strong> 6:00 PM – 8:00 PM. Please contact us to confirm which nights are available.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-tealDeep bg-white px-3.5 py-1.5 rounded-full border border-amberWarm/40 shrink-0">
+            Flexible around school & exams
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAR EXPECTATIONS / FAQ -->
+    <section id="faq" class="py-16 sm:py-20 bg-cream border-t border-tealDeep/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">Good to Know</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-3">Questions parents may have</h2>
+          <p class="text-slate-600">Clear expectations before anyone schedules a session.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <article class="bg-white rounded-2xl p-6 border border-tealDeep/10">
+            <h3 class="font-display font-bold text-tealDeep mb-2">Who handles scheduling?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">A parent or guardian handles all communication, scheduling, and payment. Students should not arrange sessions directly.</p>
+          </article>
+          <article class="bg-white rounded-2xl p-6 border border-tealDeep/10">
+            <h3 class="font-display font-bold text-tealDeep mb-2">When are sessions available?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">After school, 6:00–8:00 PM on select nights only. Availability must be confirmed before a session is agreed upon.</p>
+          </article>
+          <article class="bg-white rounded-2xl p-6 border border-tealDeep/10">
+            <h3 class="font-display font-bold text-tealDeep mb-2">Where do sessions happen?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">In person at a mutually agreed public library, or online using a parent-approved video call. The specific location or platform is confirmed with the parent or guardian.</p>
+          </article>
+          <article class="bg-white rounded-2xl p-6 border border-tealDeep/10">
+            <h3 class="font-display font-bold text-tealDeep mb-2">How much does tutoring cost?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Please ask for the current rate before booking. No price or session is confirmed until a parent or guardian has agreed to it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PARENT / GUARDIAN INQUIRY FORM -->
+    <section id="contact" class="py-16 sm:py-20 bg-white border-t border-tealDeep/10">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">Contact</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-tealDeep mb-3">
+            Parent / Guardian Inquiry
+          </h2>
+          <p class="text-slate-600 text-base">
+            Have a question or want to check an open time slot? Send a quick note below.
+          </p>
+          <p class="mt-4 text-tealDeep font-semibold">
+            Contact Phone: <a href="tel:+18042385185" class="text-coral hover:underline">(804) 238-5185</a>
+          </p>
+        </div>
+
+        <!-- Safety reminder notice -->
+        <div class="mb-6 rounded-2xl bg-amberSoft/80 border border-amberWarm/50 px-5 py-3.5 text-sm text-tealDeep flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-coral shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span><strong>Parent/Guardian Notice:</strong> Submitting this form opens an email addressed to Carter. A parent or guardian should review and send the message.</span>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-6 sm:p-9 border border-tealDeep/10 shadow-sm">
+          <form id="inquiry-form" class="space-y-5" aria-describedby="form-privacy">
+            <div>
+              <label for="student-name" class="block text-sm font-semibold text-tealDeep mb-1.5">Student Name *</label>
+              <input type="text" id="student-name" name="studentName" autocomplete="name" required maxlength="80" placeholder="e.g., Alex Taylor"
+                class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800 placeholder-slate-400" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="parent-name" class="block text-sm font-semibold text-tealDeep mb-1.5">Parent / Guardian Name *</label>
+                <input type="text" id="parent-name" name="parentName" autocomplete="name" required maxlength="80" placeholder="e.g., Jordan Taylor"
+                  class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800 placeholder-slate-400" />
+              </div>
+              <div>
+                <label for="parent-email" class="block text-sm font-semibold text-tealDeep mb-1.5">Parent / Guardian Email *</label>
+                <input type="email" id="parent-email" name="parentEmail" autocomplete="email" required maxlength="254" placeholder="parent@example.com"
+                  class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800 placeholder-slate-400" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="grade-level" class="block text-sm font-semibold text-tealDeep mb-1.5">Student Grade Level *</label>
+                <select id="grade-level" name="gradeLevel" required
+                  class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800">
+                  <option value="">Select grade...</option>
+                  <option value="K-2">Grades K–2</option>
+                  <option value="3-5">Grades 3–5</option>
+                  <option value="6-8">Grades 6–8</option>
+                </select>
+              </div>
+              <div>
+                <label for="subject-needed" class="block text-sm font-semibold text-tealDeep mb-1.5">Subject Needed *</label>
+                <select id="subject-needed" name="subjectNeeded" required
+                  class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800">
+                  <option value="">Select subject...</option>
+                  <option value="Math">Math</option>
+                  <option value="Reading & Writing">Reading & Writing</option>
+                  <option value="Science">Science</option>
+                  <option value="Study Skills & Test Prep">Study Skills & Test Prep</option>
+                  <option value="General Homework Help">General Homework Help</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-sm font-semibold text-tealDeep mb-2">Preferred Format *</span>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-tealDeep/20 cursor-pointer hover:border-coral transition-colors">
+                  <input type="radio" name="format" value="In-person at Public Library" required class="accent-coral w-4 h-4" />
+                  <span class="text-sm text-slate-700 font-medium">Public Library (In-Person)</span>
+                </label>
+                <label class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-tealDeep/20 cursor-pointer hover:border-coral transition-colors">
+                  <input type="radio" name="format" value="Online Video Call" required class="accent-coral w-4 h-4" />
+                  <span class="text-sm text-slate-700 font-medium">Online (Video Call)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="block text-sm font-semibold text-tealDeep mb-1.5">Goals or Preferred Days (Optional)</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Share any tricky topics, upcoming quizzes, or preferred days..."
+                class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800 placeholder-slate-400 resize-y"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-full bg-coral text-white font-semibold text-base hover:bg-coralHover transition-colors shadow-md">
+              Prepare Email Inquiry
+            </button>
+            <p class="text-xs leading-relaxed text-slate-500" id="form-privacy">
+              Your answers are placed into an email on your device. This website does not store or submit the form automatically. A parent or guardian should review the message before sending it.
+            </p>
+          </form>
+
+          <!-- Confirmation Message (Hidden by default) -->
+          <div id="confirmation-box" class="hidden text-center py-8" role="status" aria-live="polite">
+            <div class="w-16 h-16 rounded-full bg-tealSoft text-tealDeep flex items-center justify-center mx-auto mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-tealDeep mb-2">Email Draft Ready</h3>
+            <p id="confirmation-text" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-6 leading-relaxed"></p>
+            <button id="reset-form-btn" type="button"
+              class="px-6 py-2.5 rounded-full bg-tealDeep text-cream text-sm font-semibold hover:bg-tealMid transition-colors">
+              Send Another Inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OPTIONAL PARENT/GUARDIAN FEEDBACK SURVEY -->
+  <section id="survey" class="py-14 sm:py-16 bg-white border-t border-tealDeep/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-7">
+        <p class="text-sm font-semibold uppercase tracking-wider text-coral mb-2">Quick Feedback</p>
+        <h2 class="font-display font-bold text-3xl text-tealDeep mb-2">Help improve StudyBuddy</h2>
+        <p class="text-sm text-slate-600">Parents and guardians can share feedback. This opens an email draft; it does not submit or store answers automatically.</p>
+      </div>
+      <form id="feedback-form" class="bg-cream rounded-3xl border border-tealDeep/10 p-6 sm:p-8 space-y-5">
+        <div>
+          <label for="feedback-role" class="block text-sm font-semibold text-tealDeep mb-1.5">I am a…</label>
+          <select id="feedback-role" class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800">
+            <option>Parent / Guardian</option><option>Student (with parent/guardian)</option><option>Other visitor</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend class="block text-sm font-semibold text-tealDeep mb-2">How clear is the information on this website?</legend>
+          <div class="flex flex-wrap gap-3 text-sm text-slate-700">
+            <label class="flex items-center gap-2"><input type="radio" name="clarity" value="Very clear" required> Very clear</label>
+            <label class="flex items-center gap-2"><input type="radio" name="clarity" value="Mostly clear"> Mostly clear</label>
+            <label class="flex items-center gap-2"><input type="radio" name="clarity" value="Not clear"> Not clear</label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="feedback-comments" class="block text-sm font-semibold text-tealDeep mb-1.5">What could be improved? (Optional)</label>
+          <textarea id="feedback-comments" rows="3" maxlength="1000" class="w-full px-4 py-3 rounded-xl border border-tealDeep/20 bg-white text-slate-800" placeholder="Share a suggestion or question…"></textarea>
+        </div>
+        <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-full bg-tealDeep text-white font-semibold hover:bg-tealMid transition-colors">Prepare Feedback Email</button>
+        <p class="text-xs text-slate-500">Please do not include private student, medical, or other sensitive information. A parent or guardian should review and send the email.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 8. CLEAN FOOTER -->
+  <footer class="bg-tealDeep text-cream/90 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-lg text-white">StudyBuddy <span class="text-amberWarm">Tutoring</span></p>
+        <p class="text-xs text-cream/70 mt-1">
+          Contact: <a href="tel:+18042385185" class="text-cream hover:text-white underline">(804) 238-5185</a>
+          <span aria-hidden="true"> · </span>
+          <a href="mailto:carterman01@icloud.com" class="text-cream hover:text-white underline">Email Carter</a>
+          <span aria-hidden="true"> · </span><a href="#survey" class="text-cream hover:text-white underline">Feedback</a>
+        </p>
+      </div>
+      <p class="text-xs text-cream/70">
+        © <span id="current-year">2026</span> StudyBuddy Tutoring. All sessions are parent/guardian approved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Navigation Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Interactive Subject Cards (Expand / Collapse Sample Topics)
+    const subjectCards = document.querySelectorAll('.subject-card');
+
+    function toggleCard(card) {
+      const isActive = card.classList.contains('active');
+      card.classList.toggle('active', !isActive);
+      card.setAttribute('aria-expanded', String(!isActive));
+
+      const sign = card.querySelector('.toggle-hint span:last-child');
+      if (sign) {
+        sign.textContent = !isActive ? '−' : '+';
+      }
+    }
+
+    subjectCards.forEach(card => {
+      card.addEventListener('click', () => toggleCard(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCard(card);
+        }
+      });
+    });
+
+    // Email inquiry form submission
+    const inquiryForm = document.getElementById('inquiry-form');
+    const confirmationBox = document.getElementById('confirmation-box');
+    const confirmationText = document.getElementById('confirmation-text');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      try {
+        const studentName = document.getElementById('student-name').value.trim();
+        const parentName = document.getElementById('parent-name').value.trim();
+        const parentEmail = document.getElementById('parent-email').value.trim();
+        const gradeLevel = document.getElementById('grade-level').value;
+        const subjectNeeded = document.getElementById('subject-needed').value;
+        const selectedFormat = inquiryForm.querySelector('input[name="format"]:checked');
+        const formatText = selectedFormat ? selectedFormat.value : 'Not specified';
+        const notes = document.getElementById('notes').value.trim() || 'None';
+        const subject = encodeURIComponent('StudyBuddy Tutoring Inquiry');
+        const body = encodeURIComponent(
+          `Student Name: ${studentName}\nParent/Guardian Name: ${parentName}\nParent/Guardian Email: ${parentEmail}\nStudent Grade: ${gradeLevel}\nSubject Needed: ${subjectNeeded}\nPreferred Format: ${formatText}\nGoals or Preferred Days: ${notes}`
+        );
+        const mailtoUrl = `mailto:carterman01@icloud.com?subject=${subject}&body=${body}`;
+        confirmationText.textContent =
+          'Your email app should open with a draft addressed to carterman01@icloud.com. The inquiry has NOT been sent yet. A parent or guardian should review it and press Send. If no email app opens, email carterman01@icloud.com directly.';
+        confirmationBox.classList.remove('hidden');
+        window.location.href = mailtoUrl;
+      } catch (err) {
+        console.error('Form handling error:', err);
+      }
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      inquiryForm.reset();
+      confirmationBox.classList.add('hidden');
+      inquiryForm.classList.remove('hidden');
+    });
+
+    // Feedback survey: prepares an email draft; it does not transmit or store data.
+    const feedbackForm = document.getElementById('feedback-form');
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const clarity = feedbackForm.querySelector('input[name="clarity"]:checked');
+      if (!clarity) return;
+      const role = document.getElementById('feedback-role').value;
+      const comments = document.getElementById('feedback-comments').value.trim() || 'None';
+      const subject = encodeURIComponent('StudyBuddy Website Feedback');
+      const body = encodeURIComponent(`Visitor type: ${role}\nWebsite clarity: ${clarity.value}\nSuggestions: ${comments}`);
+      window.location.href = `mailto:carterman01@icloud.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
